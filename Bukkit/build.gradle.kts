@@ -26,7 +26,7 @@ dependencies {
     }
     implementation("org.bstats:bstats-bukkit:${VersionConstants.bstatsVersion}")
     implementation(project(":Common"))
-    compileOnly("org.spigotmc:spigot-api:1.21.11-R0.2-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
 }
 
 tasks.withType<ShadowJar> {

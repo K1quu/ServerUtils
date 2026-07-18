@@ -1,35 +1,67 @@
-name: Java CI with Gradle
+name: Build
+
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  build:
+  java-21:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        java-version: [ 8 ]
-      fail-fast: true
     steps:
-    - uses: actions/checkout@v2
-    - name: Setup JDK ${{ matrix.java-version }}
-      uses: actions/setup-java@v2
-      with:
-        distribution: adopt
-        java-version: ${{ matrix.java-version }}
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    - name: Build
-      run: ./gradlew clean build --stacktrace
-    - name: Upload artififacts
-      uses: actions/upload-artifact@v2.2.1
-      with:
-        name: ServerUtils
-        path: jars/*.jar
-    - name: Publish
-      if: ${{ github.event_name == 'push' }}
-      env:
-        FVDH_USERNAME: ${{ secrets.FVDH_USERNAME }}
-        FVDH_TOKEN: ${{ secrets.FVDH_TOKEN }}
-      run: ./gradlew publish --stacktrace
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - run: chmod +x gradlew
+      - run: ./gradlew clean :Bukkit:build :Bungee:build --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ServerUtils-Java-21-${{ github.sha }}
+          path: |
+            Bukkit/build/libs/*-all.jar
+            Bungee/build/libs/*-all.jar
+          if-no-files-found: error
+          retention-days: 30
+
+  velocity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+      - run: chmod +x gradlew
+      - run: ./gradlew :Velocity:clean :Velocity:build --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ServerUtils-Velocity-${{ github.sha }}
+          path: Velocity/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    if: github.event_name == 'push'
+    needs: [java-21, velocity]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+      - run: chmod +x gradlew
+      - run: ./gradlew publish --no-daemon --stacktrace
+        env:
+          FVDH_USERNAME: ${{ secrets.FVDH_USERNAME }}
+          FVDH_TOKEN: ${{ secrets.FVDH_TOKEN }}
