@@ -71,8 +71,6 @@ public class BungeePluginManager extends AbstractPluginManager<Plugin, BungeePlu
 
     @Override
     public PluginResults<Plugin> loadPluginDescriptions(List<BungeePluginDescription> descriptions) {
-        PluginResults<Plugin> loadResults = new PluginResults<>();
-
         PluginManager proxyPluginManager = proxy.getPluginManager();
         Map<String, PluginDescription> toLoad = RPluginManager.getToLoad(proxyPluginManager);
         if (toLoad == null) toLoad = new HashMap<>(descriptions.size());
@@ -91,6 +89,7 @@ public class BungeePluginManager extends AbstractPluginManager<Plugin, BungeePlu
 
         RPluginManager.setToLoad(proxyPluginManager, toLoad);
 
+        PluginResults<Plugin> loadResults = new PluginResults<>();
         for (Map.Entry<String, PluginDescription> entry : toLoad.entrySet()) {
             // Yeah... loadPlugins() calls enablePlugin()
             if (!RPluginManager.enablePlugin(proxyPluginManager, pluginStatuses, new Stack<>(), entry.getValue())) {

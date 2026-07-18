@@ -11,8 +11,8 @@ val dependencyDir = "${group}.dependencies"
 version = "3.5.5-SNAPSHOT"
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 subprojects {
@@ -22,8 +22,8 @@ subprojects {
     apply(plugin = "com.gradleup.shadow")
 
     java {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     repositories {
@@ -31,6 +31,8 @@ subprojects {
         maven("https://jitpack.io")
         maven("https://oss.sonatype.org/content/repositories/snapshots")
         maven("https://repo.papermc.io/repository/maven-public/")
+        maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
+        maven("https://hub.spigotmc.org/nexus/content/repositories/public/")
         maven("https://libraries.minecraft.net")
     }
 
@@ -38,14 +40,19 @@ subprojects {
         implementation("cloud.commandframework:cloud-core:${VersionConstants.cloudVersion}")
         implementation("cloud.commandframework:cloud-brigadier:${VersionConstants.cloudVersion}")
         implementation("com.github.FrankHeijden:MinecraftReflection:1.0.0")
-        implementation("com.google.code.gson:gson:2.8.6")
+        implementation("com.google.code.gson:gson:2.13.2")
         implementation("me.lucko:commodore:2.2")
         compileOnly("com.mojang:brigadier:1.0.18")
+        compileOnly("org.projectlombok:lombok:1.18.46")
+        annotationProcessor("org.projectlombok:lombok:1.18.46")
+        testCompileOnly("org.projectlombok:lombok:1.18.46")
+        testAnnotationProcessor("org.projectlombok:lombok:1.18.46")
 
         testImplementation("org.assertj:assertj-core:3.18.1")
         testImplementation("org.junit.jupiter:junit-jupiter-api:5.7.0")
         testImplementation("org.junit.jupiter:junit-jupiter-params:5.7.0")
         testImplementation("org.junit.jupiter:junit-jupiter-engine:5.7.0")
+        testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.7.0")
     }
 
     tasks {

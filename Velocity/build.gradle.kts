@@ -23,6 +23,8 @@ dependencies {
     implementation("net.kyori:adventure-text-minimessage:${VersionConstants.adventureMinimessageVersion}") {
         exclude("net.kyori", "adventure-api")
     }
+    implementation("net.kyori:examination-api:1.3.0")
+    implementation("net.kyori:examination-string:1.3.0")
     compileOnly("com.velocitypowered:velocity-api:4.1.0-SNAPSHOT")
     compileOnly("com.velocitypowered:velocity-brigadier:1.0.0-SNAPSHOT")
     compileOnly("com.electronwill.night-config:toml:3.6.3")
@@ -30,5 +32,10 @@ dependencies {
 }
 
 tasks.withType<ShadowJar> {
+    archiveClassifier.set("")
     relocate("org.bstats", "${dependencyDir}.bstats")
+}
+
+tasks.jar {
+    enabled = false
 }

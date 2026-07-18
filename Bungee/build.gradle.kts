@@ -1,7 +1,7 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 
 plugins {
-    id("net.minecrell.plugin-yml.bungee") version "0.5.0"
+    id("net.minecrell.plugin-yml.bungee") version "0.6.0"
 }
 
 group = rootProject.group
@@ -30,7 +30,7 @@ dependencies {
     }
     implementation("org.bstats:bstats-bungeecord:${VersionConstants.bstatsVersion}")
     implementation(project(":Common"))
-    compileOnly("net.md-5:bungeecord-api:1.19-R0.1-SNAPSHOT")
+    compileOnly("net.md-5:bungeecord-api:26.1-R0.1-SNAPSHOT")
 }
 
 tasks.withType<ShadowJar> {

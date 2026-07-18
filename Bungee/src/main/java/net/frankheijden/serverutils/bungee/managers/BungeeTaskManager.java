@@ -18,7 +18,7 @@ public class BungeeTaskManager extends AbstractTaskManager<ScheduledTask> {
     }
 
     @Override
-    public ScheduledTask runTaskLater(Runnable runnable, long delay) {
+    protected ScheduledTask runTaskLaterImpl(Runnable runnable, long delay) {
         return ProxyServer.getInstance().getScheduler()
                 .schedule(ServerUtils.getInstance(), runnable, delay * 50, TimeUnit.MILLISECONDS);
     }
@@ -29,7 +29,7 @@ public class BungeeTaskManager extends AbstractTaskManager<ScheduledTask> {
     }
 
     @Override
-    public void cancelTask(ScheduledTask task) {
+    protected void cancelTaskImpl(ScheduledTask task) {
         task.cancel();
     }
 }
